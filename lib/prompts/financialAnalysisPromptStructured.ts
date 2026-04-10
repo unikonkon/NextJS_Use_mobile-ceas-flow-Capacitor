@@ -2,9 +2,9 @@
 // คือรายการ วิเคราะห์เชิงลึก
 export const createStructuredFinancialPrompt = (financialData: string) => {
     return `วิเคราะห์ข้อมูลการเงินและตอบเป็น JSON เท่านั้น:
-  
+
   ${financialData}
-  
+
   ตอบในรูปแบบ JSON:
   {
     "summary": {

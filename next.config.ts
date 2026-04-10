@@ -95,6 +95,7 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
+  output: "export",
   // Use webpack for next-pwa compatibility
   turbopack: {},
   images: {

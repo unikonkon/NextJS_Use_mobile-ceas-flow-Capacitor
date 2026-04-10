@@ -8,6 +8,7 @@ import { useAiHistoryStore } from '@/lib/stores/ai-history-store';
 import type { Wallet } from '@/types';
 import { ChevronLeft, ChevronRight, Download, Sparkles, Loader2, AlertCircle, TrendingUp, TrendingDown, Wallet as WalletIcon, Target, ShieldAlert, ChevronDown, ChevronUp, History, Trash2, ArrowLeft, CheckCircle2, PieChart, Lightbulb, Calendar, Star, BadgeAlert, BadgeCheck, BadgeMinus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { analyzeFinancial } from '@/lib/ai-client';
 
 function fmt(n: number): string {
   return n.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -276,18 +277,7 @@ export function UseAiAnalysisTab() {
 
     try {
       const financialData = buildFinancialData();
-      const res = await fetch('/api/ai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ financialData, promptType }),
-      });
-
-      const data = await res.json().catch(() => null);
-
-      if (!res.ok) {
-        const message = data?.error || `HTTP ${res.status}`;
-        throw new Error(message);
-      }
+      const data = await analyzeFinancial(financialData, promptType as 'structured' | 'full');
 
       setResult(data as AiResponse);
       if (typeof data?.remaining === 'number') {
