@@ -1,0 +1,1 @@
+# NextJS_Use_mobile-ceas-flow-Capacitor
